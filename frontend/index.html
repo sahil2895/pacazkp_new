@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PA-CA-ZKP | Zero-Knowledge Certificate Authority</title>
+  <meta name="description" content="Policy Adaptive Certificate Authority using Zero-Knowledge Proofs. Prove policy compliance without revealing identity." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- snarkjs from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/snarkjs@0.7.4/build/snarkjs.min.js"></script>
+</head>
+<body>
+
+<!-- ── Background particles ─────────────────────────────────── -->
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="orb orb-1" aria-hidden="true"></div>
+<div class="orb orb-2" aria-hidden="true"></div>
+
+<!-- ── Header ───────────────────────────────────────────────── -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">PA-CA-ZKP</span>
+    </div>
+    <nav class="header-nav">
+      <a href="#how-it-works">How it works</a>
+      <a href="http://localhost:3000/health" target="_blank" rel="noreferrer" id="health-link">API Status</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ── Hero ─────────────────────────────────────────────────── -->
+<main>
+  <section class="hero">
+    <div class="hero-badge">Zero-Knowledge Cryptography</div>
+    <h1 class="hero-title">
+      Prove Access.<br />
+      <span class="gradient-text">Reveal Nothing.</span>
+    </h1>
+    <p class="hero-subtitle">
+      Policy Adaptive Certificate Authority using Groth16 zk-SNARKs and Poseidon Merkle trees.
+      Your identity, device, and location stay private — only proof validity is shared.
+    </p>
+  </section>
+
+  <!-- ── Context Panel ──────────────────────────────────────── -->
+  <section class="card context-card">
+    <h2 class="card-title">
+      <span class="card-icon">📡</span> Device Context
+    </h2>
+    <div class="ctx-grid">
+      <div class="ctx-item">
+        <span class="ctx-label">Device Trust</span>
+        <span class="ctx-value" id="ctx-device">Detecting…</span>
+      </div>
+      <div class="ctx-item">
+        <span class="ctx-label">Time Window</span>
+        <span class="ctx-value" id="ctx-time">Detecting…</span>
+      </div>
+      <div class="ctx-item">
+        <span class="ctx-label">Region</span>
+        <span class="ctx-value" id="ctx-region">Detecting…</span>
+      </div>
+      <div class="ctx-item">
+        <span class="ctx-label">Risk Score</span>
+        <span class="ctx-value" id="ctx-risk">—</span>
+      </div>
+    </div>
+    <div class="policy-row">
+      <span id="policy-badge" class="policy-badge">Policy loading…</span>
+    </div>
+  </section>
+
+  <!-- ── Login Panel ────────────────────────────────────────── -->
+  <section class="card login-card">
+    <h2 class="card-title">
+      <span class="card-icon">🔐</span> Zero-Knowledge Login
+    </h2>
+    <p class="card-desc">
+      Enter any identifier. It is hashed client-side and never sent to the server.
+      Only a cryptographic proof of valid policy membership is transmitted.
+    </p>
+
+    <div class="input-group">
+      <label for="identity-input" class="input-label">Your Identity (private)</label>
+      <input
+        id="identity-input"
+        type="text"
+        class="text-input"
+        placeholder="e.g. alice@example.com or any secret"
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </div>
+
+    <button id="login-btn" class="btn-primary">
+      <span class="btn-icon">⚡</span>
+      Generate Zero-Knowledge Proof
+    </button>
+
+    <!-- Step progress -->
+    <div id="status-panel" class="status-panel hidden">
+      <div class="status-header">Proof Pipeline</div>
+      <div id="steps-container" class="steps"></div>
+    </div>
+
+    <!-- Result -->
+    <div id="result-panel" class="result-panel hidden">
+      <div id="result-badge" class="result-badge"></div>
+      <p id="result-msg" class="result-msg"></p>
+      <div id="token-display" class="token-display hidden">
+        <div class="token-label">JWT Access Token</div>
+        <div class="token-box">
+          <code id="token-text" class="token-text"></code>
+          <button id="copy-btn" class="copy-btn">Copy</button>
+        </div>
+        <p class="token-hint">Store this token. Use it in <code>Authorization: Bearer &lt;token&gt;</code> headers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── How it works ──────────────────────────────────────── -->
+  <section id="how-it-works" class="card how-card">
+    <h2 class="card-title">
+      <span class="card-icon">📐</span> How It Works
+    </h2>
+    <ol class="steps-list">
+      <li><strong>Context Detection</strong> — Device trust, time window, and region are detected locally in your browser.</li>
+      <li><strong>Policy Fetch</strong> — Server computes a risk score and returns the authorised Merkle policy set + your membership proof path.</li>
+      <li><strong>ZK Witness</strong> — Browser computes a witness satisfying the Circom circuit constraints (policy-adaptive access + Merkle membership).</li>
+      <li><strong>Groth16 Proof</strong> — A succinct, constant-size proof is generated using snarkjs. This takes ~1.6–2.9 seconds.</li>
+      <li><strong>Verification</strong> — Server verifies the proof in ~3–5ms using the public verification key. No private data is revealed.</li>
+      <li><strong>JWT Issued</strong> — On success, a signed JWT is returned for subsequent authenticated requests.</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>PA-CA-ZKP · Groth16 zk-SNARK · Poseidon Hash · Circom 2 · snarkjs</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

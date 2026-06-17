@@ -1,0 +1,17 @@
+{
+  "name": "pa-ca-zkp",
+  "version": "1.0.0",
+  "description": "Policy Adaptive Certificate Authority with Zero Knowledge Proofs",
+  "private": true,
+  "scripts": {
+    "setup": "bash zk/setup.sh",
+    "backend": "cd backend && npm start",
+    "dev": "cd backend && npm run dev",
+    "benchmark": "node experiments/benchmark.js",
+    "prove": "node zk/prove.js",
+    "verify": "node zk/verify.js"
+  },
+  "devDependencies": {
+    "circomlib": "^2.0.5"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "pa-ca-zkp-backend",
+  "version": "1.0.0",
+  "description": "PA-CA-ZKP Backend API Server",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "circomlibjs": "^0.1.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.1",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.3.1",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "snarkjs": "^0.7.6"
+  }
+}
